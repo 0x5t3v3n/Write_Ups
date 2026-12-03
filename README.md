@@ -75,7 +75,7 @@ The lab allows me to generate attacks against controlled systems and then invest
 | [Wazuh Server](./HomeLab/Creating_Wazuh_Server/)                                          | Wazuh SIEM deployment                           |
 | [Network Topology](./HomeLab/Network_Topology/)                                           | Virtualized security lab architecture           |
 | [Kerberoasting](./HomeLab/Kerberoasting/)                                                 | Active Directory credential attack and analysis |
-| [Privilege Escalation](./HomeLab/Privilege-Escalation/)                                   | Simulated privilege escalation activity         |
+| Privilege Escalation                                                                      | Simulated privilege escalation activity         |
 | [Wazuh Agent Deployment](./HomeLab/AD_Environment_Setup/Wazuh_Agent_Deployment_WIN_DC01/) | Windows endpoint monitoring                     |
 
 ## Featured Home Lab Exercise
@@ -110,8 +110,6 @@ Simulated repeated failed RDP authentication attempts and investigated Windows E
 ## Sysmon & Wazuh Detection Engineering
 
 Configured Sysmon telemetry and Wazuh rules to improve endpoint visibility and detection capabilities.
-
-[View Project](./Detection_Engineering/)
 
 ---
 
@@ -152,20 +150,12 @@ Hands-on security labs covering web security, enumeration, exploitation, and sec
 
 | Room                  | Skills Practiced                 | Write-Up                                       |
 | --------------------- | -------------------------------- | ---------------------------------------------- |
-<<<<<<< HEAD
-| TakeOver              | Subdomain enumeration            | [Write-Up](./THM/TakeOver/TakeOver.md)         |
-| Lo-Fi                 | Local File Inclusion             | [Write-Up](./THM/Lo-Fi/Lo-Fi.md)               |
-| Lookup                | Web enumeration and exploitation | [Write-Up](./THM/Lookup/Lookup.md)             |
-| web-app               | Web application security         | [Write-Up](./THM/web-app/web-app.md)           |
-| Advent of Cyber — XSS | Cross-Site Scripting             | [Write-Up](./THM/AoC-2025-XSS/AoC-2025-XSS.md) |
-| PHP2Shell             | PHP engine internals, memory corruption, CVE analysis | [Write-Up](./THM/PHP2Shell/PHP2Shell.md) |
-=======
 | TakeOver              | Subdomain enumeration            | [Write-Up](./THM/TakeOver/README.md)         |
 | Lo-Fi                 | Local File Inclusion             | [Write-Up](./THM/Lo_Fi/README.md)               |
 | Lookup                | Web enumeration and exploitation | [Write-Up](./THM/Lookup/README.md)             |
 | web-app               | Web application security         | [Write-Up](./THM/Web_App/README.md)           |
 | Advent of Cyber — XSS | Cross-Site Scripting             | [Write-Up](./THM/AoC_2025/XSS/README.md) |
->>>>>>> 3eb8f3f (Fix README and THM link paths after rename)
+| PHP2Shell             | PHP engine internals, memory corruption, CVE analysis | [Write-Up](./THM/PHP2Shell/PHP2Shell.md) |
 
 ---
 
@@ -174,8 +164,6 @@ Hands-on security labs covering web security, enumeration, exploitation, and sec
 ## Hacker AI Bot
 
 Python-based security tooling experimentation involving reconnaissance and penetration-testing workflows.
-
-[View Project](./hacker_AI_Bot/)
 
 ---
 
