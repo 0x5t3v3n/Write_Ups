@@ -6,7 +6,6 @@ I’ve taken what you wrote and turned it into a **professional, recruiter-ready
 
 # 📄 GitHub-Ready Markdown
 
-````markdown
 # WingData HTB Write-Up
 
 ## Overview
@@ -272,8 +271,6 @@ The attack path followed a realistic progression:
 [Your Name]
 Cybersecurity Enthusiast | Offensive Security | Defensive Mindset
 
-```
-
 ---
 
 ## What you did right (and where to push further)
@@ -298,4 +295,3 @@ If you want, I can:
 - Or refine it into something that lines up with **job interviews**
 
 Send the next project when you’re ready.
-```

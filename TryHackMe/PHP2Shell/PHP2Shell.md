@@ -62,7 +62,7 @@ created a tryhackme dir, then a dir for php2shell, then i moved the openvpn conf
 
 ![image.png](image%205.png)
 
-‘every vuln abuses something that was created to be useful’. 
+‘every vuln abuses something that was created to be useful’.
 
 so we’re going to look at the feature that the bug is actually on.
 
@@ -74,15 +74,15 @@ php has a thing for this, named session.upload_progress.
 
 while the file is being uploaded, and while php is still reading the incoming data of the POST request(the file being uploaded), it actively writes a static description of it as it comes in.
 
-and this is being written to ‘$_SESSION’. 
+and this is being written to ‘$_SESSION’.
 
 then, the second part reads $_SESSION and That’s what tells the browser the progress of the upload.
 
 and so, during the process, is what we’re focusing on here.
 
-the key is exactly <u>when</u> this happens. 
+the key is exactly <u>when</u> this happens.
 
-and because this is one of the first things PHP does, and because of this, it doesn’t require a login or anything, because the execution hasn’t even reached the app or website layer of it, that even knows it needs to login to something. it hasn’t even reached that point yet. 
+and because this is one of the first things PHP does, and because of this, it doesn’t require a login or anything, because the execution hasn’t even reached the app or website layer of it, that even knows it needs to login to something. it hasn’t even reached that point yet.
 
 “This pre-execution window is the foothold. The whole of PHP2Shell happens inside it, driven entirely by what the attacker puts in an ordinary multipart upload, while the application that owns the server is still fast asleep.”
 
@@ -152,9 +152,9 @@ command: curl -s http://127.0.0.1:8088/index.php
 ![image.png](image%2020.png)
 
 The entire application is one line that prints `OK`. There is
- no login form, no file upload, no database, and certainly no bug in 
-this code to exploit. That is the point worth pausing on: if the attack 
-works against this page, it works against the runtime, not the 
+ no login form, no file upload, no database, and certainly no bug in
+this code to exploit. That is the point worth pausing on: if the attack
+works against this page, it works against the runtime, not the
 application, and a real target such as a WordPress or Laravel site is no
  better protected simply because its own code is sound.
 
@@ -180,7 +180,7 @@ both in notes already.
 
 first, it shows the chunk base.
 
-and then, the libphp. these are what was needed to defeast ASLR. 
+and then, the libphp. these are what was needed to defeast ASLR.
 
 ASLR is made for this reason. if the attacker knows where exactly in memory to point at, the attacker could manipulate things into tricking the system to running something the attacker injected.
 
@@ -224,7 +224,7 @@ this is the end of the room.
 
 ![image.png](image%2037.png)
 
-so, this room shows that not all vulnerabilities happen on the application layer and up. 
+so, this room shows that not all vulnerabilities happen on the application layer and up.
 
 php2shell couldn’t be fixed by ‘updated WordPress’. or ‘update the app’ or ‘go fix the security of the software our stuff is on’.
 

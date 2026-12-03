@@ -92,12 +92,12 @@ In the context of the assessed environment, exploitation of this vulnerability c
 ### Example Write-Up
 
 > The application is vulnerable to **CVE-2021-44228**, a critical remote code execution vulnerability affecting Apache Log4j. The issue stems from unsafe handling of user-controlled input within the logging functionality.
-> 
-> 
+>
+>
 > An unauthenticated attacker can exploit this flaw by sending a specially crafted request, causing the server to execute arbitrary code.
-> 
+>
 > In the assessed environment, successful exploitation would allow an attacker to gain full control of the affected server, potentially leading to compromise of sensitive data and lateral movement within the internal network.
-> 
+>
 
 ## CVE-2023-43208 – Mirth Connect Remote Code Execution
 
@@ -328,7 +328,7 @@ For HTB labs, this is perfectly fine.
 You might think:
 
 > "Why not upgrade pwncat-cs?"
-> 
+>
 
 Because:
 
@@ -553,7 +553,7 @@ python3 [CVE-2023-43208.py](http://cve-2023-43208.py/) -u [http://10.129.244.184
 
 ![image.png](image%2022.png)
 
-checking we’re in 
+checking we’re in
 
 ![image.png](image%2023.png)
 
@@ -694,7 +694,7 @@ It turns **data** into **code**.
 That’s the vulnerability class:
 
 > F-String Injection via eval()
-> 
+>
 
 ---
 
@@ -721,7 +721,7 @@ Allowed:
 - .
 - /
 - =
-- 
+-
     - 
 
 So you can still build Python expressions.
@@ -821,7 +821,7 @@ It’s logic abuse.
 Because developers think:
 
 > “It’s just a string template.”
-> 
+>
 
 But:
 
@@ -832,7 +832,7 @@ eval(f"...{user_input}...")
 Is equivalent to:
 
 > “Please execute attacker-supplied Python code.”
-> 
+>
 
 Never use `eval()` on user input.
 

@@ -51,7 +51,7 @@ Showing the ‘sitemap’ directory, showing ‘cute-animals’ and ‘dark-choc
 
 Also, I ran a seperate scan, this time using gobuster, to enumerate directories of ‘http://facts’.
 
-gobuster dir -u [http://facts.htb](http://facts.htb/) -w /usr/share/wordlists/seclists/Discovery/Web-Content/raft-medium-directories.txt 
+gobuster dir -u [http://facts.htb](http://facts.htb/) -w /usr/share/wordlists/seclists/Discovery/Web-Content/raft-medium-directories.txt
 
 ![Gobuster scanning facts.htb with ‘dir’ flag using wordlist raft-medium-directories.txt](image%205.png)
 

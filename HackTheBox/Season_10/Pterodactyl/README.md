@@ -89,7 +89,7 @@ this is the page:
 At a high level, it is caused by:
 
 > **Improper trust and validation between the Pterodactyl panel and its backend components**, combined with unsafe handling of user‑controlled data that eventually reaches a command execution context.
-> 
+>
 
 In short:
 
@@ -171,7 +171,7 @@ At some point:
 The panel assumes:
 
 > “This value is safe because it came from the panel.”
-> 
+>
 
 That assumption is wrong.
 
@@ -338,7 +338,7 @@ cracked hash:
 
 ![image.png](image%2028.png)
 
-!QAZ2wsx 
+!QAZ2wsx
 
  (phileasfogg3)
 
@@ -376,7 +376,7 @@ logged in as headmonitor on web browser
 mysql -h 127.0.0.1 -u pterodactyl -p'PteraPanel' -D panel \
 -e "UPDATE users SET password='\$2y\$10\$zxKn8cYrpeElOpuPe4LJ5eXOFWf7MoaqEvq1GYS2FBiQTuthtBeXK' WHERE username='headmonitor';"
 
-in case of starting over: 
+in case of starting over:
 
 You’re exploiting **Pterodactyl Panel**, and since port **80 is public**, you actually **don’t even need the initial exploit anymore** once you know the DB creds.
 
@@ -397,7 +397,7 @@ mysql -h 127.0.0.1 -u pterodactyl -p'PteraPanel' -D panel \
 
 ---
 
-### 
+###
 
 ---
 
