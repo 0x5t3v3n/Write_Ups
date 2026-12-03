@@ -105,7 +105,7 @@ My defensive work focuses on understanding what an attack looks like from the pe
 
 Simulated repeated failed RDP authentication attempts and investigated Windows Event ID 4625 through Wazuh.
 
-[View Project](./Bruteforce_Detection_Sim/)
+[View Project](./HomeLab/Bruteforce_Detection/)
 
 ## Sysmon & Wazuh Detection Engineering
 
