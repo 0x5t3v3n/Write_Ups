@@ -69,14 +69,15 @@ The lab allows me to generate attacks against controlled systems and then invest
 
 ## Home Lab Projects
 
-| Project                                                                                   | Focus                                           |
-| ----------------------------------------------------------------------------------------- | ----------------------------------------------- |
-| [AD Environment Setup](./HomeLab/AD_Environment_Setup/)                                   | Active Directory domain and lab environment     |
-| [Wazuh Server](./HomeLab/Creating_Wazuh_Server/)                                          | Wazuh SIEM deployment                           |
-| [Network Topology](./HomeLab/Network_Topology/)                                           | Virtualized security lab architecture           |
-| [Kerberoasting](./HomeLab/Kerberoasting/)                                                 | Active Directory credential attack and analysis |
-| Privilege Escalation                                                                      | Simulated privilege escalation activity         |
-| [Wazuh Agent Deployment](./HomeLab/AD_Environment_Setup/Wazuh_Agent_Deployment_WIN_DC01/) | Windows endpoint monitoring                     |
+| Project                                                                                           | Focus                                           |
+| ------------------------------------------------------------------------------------------------- | ----------------------------------------------- |
+| [AD Domain Controller Setup](./HomeLab/AD_Domain_Controller_Setup/README.md)                      | Windows Server domain controller and AD DS     |
+| [Ubuntu Victim (AD)](./HomeLab/Ubuntu_Victim_AD/README.md)                                        | Ubuntu VM, DVWA, and Wazuh enrollment           |
+| [Wazuh Agent Deployment — WIN-DC01](./HomeLab/Wazuh_Agent_Deployment_WIN_DC01/README.md)          | Windows domain controller monitoring           |
+| [Wazuh Server](./HomeLab/Creating_Wazuh_Server/)                                                   | Wazuh SIEM deployment                           |
+| [Network Topology](./HomeLab/Network_Topology/)                                                    | Virtualized security lab architecture           |
+| [Kerberoasting](./HomeLab/Kerberoasting/)                                                          | Active Directory credential attack and analysis |
+| Privilege Escalation                                                                               | Simulated privilege escalation activity         |
 
 ## Featured Home Lab Exercise
 
