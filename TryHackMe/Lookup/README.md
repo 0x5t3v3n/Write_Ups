@@ -2,17 +2,17 @@
 
 ![image.png](image.png)
 
-**Lookup** offers a treasure trove 
-of learning opportunities for aspiring hackers. This intriguing machine 
-showcases various real-world vulnerabilities, ranging from web 
-application weaknesses to privilege escalation techniques. By exploring 
-and exploiting these vulnerabilities, hackers can sharpen their skills 
-and gain invaluable experience in ethical hacking. Through "Lookup," 
-hackers can master the art of reconnaissance, scanning, and enumeration 
-to uncover hidden services and subdomains. They will learn how to 
+**Lookup** offers a treasure trove
+of learning opportunities for aspiring hackers. This intriguing machine
+showcases various real-world vulnerabilities, ranging from web
+application weaknesses to privilege escalation techniques. By exploring
+and exploiting these vulnerabilities, hackers can sharpen their skills
+and gain invaluable experience in ethical hacking. Through "Lookup,"
+hackers can master the art of reconnaissance, scanning, and enumeration
+to uncover hidden services and subdomains. They will learn how to
 exploit web application vulnerabilities, such as command injection,
  and understand the significance of secure coding practices. The machine
- also challenges hackers to automate tasks, demonstrating the power of 
+ also challenges hackers to automate tasks, demonstrating the power of
 scripting in penetration testing.
 
 **Note:** It is recommended to use your own VM if you'll ever experience problems visualizing the site.
@@ -118,7 +118,7 @@ print(f"Error: The file {file_path} does not exist.")
 
 except requests.RequestException as e:
 
-print(f"Error: An HTTP request error occurred: 
+print(f"Error: An HTTP request error occurred:
 the output from running the username_script
 
 
@@ -128,7 +128,7 @@ the output from running the username_script
 
 username ‘jose’ is found.
 
-runnig jose:password says wrong password, so we for sure know the username is usable. 
+runnig jose:password says wrong password, so we for sure know the username is usable.
 
 now that i have a username to work with, i can use hydra to try and brute force my way in, by just trying to use jose with a wordlist of passwords, if the password is in the list, it’ll be found.
 
@@ -138,7 +138,7 @@ that’s the hydra command.
 
 hydra is a command line tool, that’s used for password related things, kinda like johntheripper, but hydra can do things offline i think.
 
-so the command is using hydra, with the’jose’ username, the list of passwords i’m going to try is the rockyou.txt list, 
+so the command is using hydra, with the’jose’ username, the list of passwords i’m going to try is the rockyou.txt list,
 
 ![image.png](image%207.png)
 

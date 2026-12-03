@@ -72,7 +72,7 @@ We then run the attack. and get a match with adam.scott
 
 ![image.png](image%2015.png)
 
-We can now remotely login as [adam.scot](http://adam.scot) using evil-winrm. 
+We can now remotely login as [adam.scot](http://adam.scot) using evil-winrm.
 
 ![image.png](image%2016.png)
 

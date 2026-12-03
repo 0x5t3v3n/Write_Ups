@@ -54,7 +54,7 @@ Here, we see, the command entered was “ftp <IP>”. We see ‘connected’, an
 
 ![image.png](image%2013.png)
 
-This is asking for a 2 character long command that lists files and directories on a FTP server. It also then says, it’s a common way of doing the same thing, on Linux. And it’s a 2 character answer. So it’s going to be ‘ls’. 
+This is asking for a 2 character long command that lists files and directories on a FTP server. It also then says, it’s a common way of doing the same thing, on Linux. And it’s a 2 character answer. So it’s going to be ‘ls’.
 
 ![image.png](image%2014.png)
 

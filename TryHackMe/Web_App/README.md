@@ -167,7 +167,7 @@ What version of the Apache server is running?
 
 Correct Answer
 
-What database service is running on the target? 
+What database service is running on the target?
 
 Correct Answer
 
@@ -177,7 +177,7 @@ Correct Answer
 
 IDOR
 
-so far, i know that this web server is running a site on port 80. i know it’s linux, php, mysql, apache, LAMP. i know there’s an api with some endpoints. i know there the IDOR-looking thing when you check your profile at profile.php?id=6  and we’re logged in as ‘test’. 
+so far, i know that this web server is running a site on port 80. i know it’s linux, php, mysql, apache, LAMP. i know there’s an api with some endpoints. i know there the IDOR-looking thing when you check your profile at profile.php?id=6  and we’re logged in as ‘test’.
 
 Now that we have an authenticated session and know the application's structure, let's start looking for vulnerabilities. One of the most common and frequently overlooked flaws in web applications is **Insecure Direct Object Reference (IDOR)**.
 
@@ -259,11 +259,11 @@ root@tryhackme:~# curl -s -b "PHPSESSID=gs5ngd6duukc09agpdnj1o9tt2" "http://MACH
 
 We just accessed the profile of user ID 1, **Sarah Mitchell**, who is an administrator. The application did not verify whether we are authorised to view this profile. It simply took the `id` value, queried the database, and returned the result.
 
-so, here, i ran ‘curl’.  using the PHPSESSID, i got from “right-click→inspect→storage” and i changed “.php?id=6” to “id=1”. and I piped | the output of the curl command into grep “fw-semibold”.  and in the output, we see “sara mitchell, s.mitchell@recruitx.thm, and march 24, 2026. so, from the terminal 
+so, here, i ran ‘curl’.  using the PHPSESSID, i got from “right-click→inspect→storage” and i changed “.php?id=6” to “id=1”. and I piped | the output of the curl command into grep “fw-semibold”.  and in the output, we see “sara mitchell, s.mitchell@recruitx.thm, and march 24, 2026. so, from the terminal
 
 Let's also check whether the API endpoint we discovered earlier has the same issue, and if it doesn't even require a session cookie:
 
-now, i check if the “API endpoint” i saw earlier, has the same vulnerability as this. this is testing the IDOR of changing my profile IDs numerical value to a different number. for api, i think that means, we found that with th e’gobuster’ command. we saw ‘/api’. iits ‘curl -s’, with target ip + the IDOR. so user id 1, not 6. 
+now, i check if the “API endpoint” i saw earlier, has the same vulnerability as this. this is testing the IDOR of changing my profile IDs numerical value to a different number. for api, i think that means, we found that with th e’gobuster’ command. we saw ‘/api’. iits ‘curl -s’, with target ip + the IDOR. so user id 1, not 6.
 
 Terminal
 
@@ -365,7 +365,7 @@ the 3. thing wrong with the app so far, was that the app doesn’t limit the amo
 
 ## **Exploring the Admin Dashboard**
 
-Navigate to `http://MACHINE_IP/admin` using the browser where you are logged in as Sarah Mitchell. The admin panel exposes several management pages. Most of these are standard administrative functions, but one stands out 
+Navigate to `http://MACHINE_IP/admin` using the browser where you are logged in as Sarah Mitchell. The admin panel exposes several management pages. Most of these are standard administrative functions, but one stands out
 
 immediately: `/admin/upload.php`. A file upload function in the hands of an administrator is a powerful feature, and from a penetration tester's perspective, it is a potential path to remote code execution.
 
@@ -441,7 +441,7 @@ root@tryhackme:~# echo '<?php echo "PHP is executing"; ?>' > test.phtml
 
 The `.phtml` extension was accepted. The application's file type filter blocks `.php` but does not account for alternative PHP extensions. This is a common oversight; developers create a blocklist of "dangerous" extensions, but miss less common ones that the server still processes as PHP.
 
-we tried .txt, and .php and both failed. we tried ‘.phtml” and it worked.                       
+we tried .txt, and .php and both failed. we tried ‘.phtml” and it worked.
 
 ![Upload form after the file is successfully uploaded.](https://tryhackme-images.s3.amazonaws.com/user-uploads/691e303c8bb7e99b93a58132/room-content/691e303c8bb7e99b93a58132-1774773896164.png)
 
@@ -477,7 +477,7 @@ Which alternative PHP extension bypassed the upload filter?
 
 We have confirmed that we can upload PHP files to the server and that the server will execute them. This is the point in the penetration test where all the previous steps come together. We started with nothing, no credentials, no knowledge of the application. Through enumeration, IDOR exploitation, password reset abuse, and admin panel access, we have reached a position where we can execute arbitrary code on the server.
 
-so, now we know we can upload ‘.phtml’ files to the server, and, i know the server will execute the code in the file. we’ve gone from just an IP address, to now being able to run any command we want, with privileges. starting with enumeration, the nmap scan, IDOR exploirtation, we exploited the password reset mechanism, and we found the upload page in admin panel. 
+so, now we know we can upload ‘.phtml’ files to the server, and, i know the server will execute the code in the file. we’ve gone from just an IP address, to now being able to run any command we want, with privileges. starting with enumeration, the nmap scan, IDOR exploirtation, we exploited the password reset mechanism, and we found the upload page in admin panel.
 
 ## **Creating a Web Shell**
 
@@ -659,7 +659,7 @@ so once logged in as admin, there’s an upload page. php page. on the upload fo
 
 1. **Remote Code Execution (Task 6)**: We uploaded a PHP web shell using the `.phtml` extension, which bypassed the filter. This gave us command execution on the server and a path to a full reverse shell.
 
-because .phtml is accepted, and is a type of PHP, so, we uploaded a web shell. we bypassed the filter using .phtml with this we gained command execution, and could create a proper reverse shell 
+because .phtml is accepted, and is a type of PHP, so, we uploaded a web shell. we bypassed the filter using .phtml with this we gained command execution, and could create a proper reverse shell
 
 No single vulnerability in this chain led to full server compromise on it's own. The IDOR leaked user information but did not provide direct access. The password reset was exploitable but only useful because we already knew the admin's email. The upload filter had a bypass, but we needed admin credentials to reach it. It was the combination of these weaknesses that led to full server compromise.
 
