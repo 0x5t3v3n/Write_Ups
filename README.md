@@ -71,6 +71,7 @@ The lab allows me to generate attacks against controlled systems and then invest
 
 | Project                                                                                           | Focus                                           |
 | ------------------------------------------------------------------------------------------------- | ----------------------------------------------- |
+| [ARTEX Homelab Analysis](https://github.com/0x5t3v3n/ARTEX_Homelab_analysis) | Self-hosted deployment and security analysis of ARTEX, the AI-agent pentest framework named in the FBI's Nov. 2026 advisory |
 | [AD Domain Controller Setup](./HomeLab/AD_Domain_Controller_Setup/README.md)                      | Windows Server domain controller and AD DS     |
 | [Ubuntu Victim (AD)](./HomeLab/Ubuntu_Victim_AD/README.md)                                        | Ubuntu VM, DVWA, and Wazuh enrollment           |
 | [Wazuh Agent Deployment — WIN-DC01](./HomeLab/Wazuh_Agent_Deployment_WIN_DC01/README.md)          | Windows domain controller monitoring           |

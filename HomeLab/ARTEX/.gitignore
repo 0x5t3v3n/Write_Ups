@@ -1,9 +1,0 @@
-.env
-*.key
-*.pem
-*.p12
-*.pfx
-secrets/
-credentials/
-__pycache__/
-.DS_Store
