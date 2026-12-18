@@ -48,6 +48,22 @@ sudo apt upgrade
 
 The VM is stored on the external G: drive. This keeps the virtual machine files separate from the Windows system drive.
 
+
+### Evidence
+
+![Screenshot 01: Ubuntu Server installer completed.](assets/screenshot-01.png)
+
+*Screenshot 01 — Ubuntu Server installer completed.*
+
+![Screenshot 02: VirtualBox VM creation and configuration.](assets/screenshot-02.png)
+
+*Screenshot 02 — VirtualBox VM creation and configuration.*
+
+![Screenshot 03: Ubuntu Server installation in progress.](assets/screenshot-03.png)
+
+*Screenshot 03 — Ubuntu Server installation in progress.*
+
+
 ## 2. Install Docker and Docker Compose
 
 I installed the packages needed to add Docker's official Ubuntu repository and configure its signing key:
@@ -68,6 +84,22 @@ sudo apt install -y docker-ce docker-ce-cli containerd.io docker-buildx-plugin d
 ```
 
 Docker Compose is important for this project because the Wazuh deployment consists of multiple containers. Compose lets me manage those related services together using a single YAML configuration.
+
+
+### Evidence
+
+![Screenshot 05: Package and repository setup in the Ubuntu terminal.](assets/screenshot-05.png)
+
+*Screenshot 05 — Package and repository setup in the Ubuntu terminal.*
+
+![Screenshot 07: Docker installation and service verification.](assets/screenshot-07.png)
+
+*Screenshot 07 — Docker installation and service verification.*
+
+![Screenshot 09: Docker installation/test output.](assets/screenshot-09.png)
+
+*Screenshot 09 — Docker installation/test output.*
+
 
 ## 3. Configure SSH access from Windows
 
@@ -99,6 +131,26 @@ The connection succeeded, confirming that SSH was installed, running, and reacha
 
 The Dashboard forwarding rule would later let me open the Wazuh web interface from Windows at `https://127.0.0.1:8443`.
 
+
+### Evidence
+
+![Screenshot 11: VirtualBox network settings for NAT port forwarding.](assets/screenshot-11.png)
+
+*Screenshot 11 — VirtualBox network settings for NAT port forwarding.*
+
+![Screenshot 12: SSH and Dashboard port-forward rules.](assets/screenshot-12.png)
+
+*Screenshot 12 — SSH and Dashboard port-forward rules.*
+
+![Screenshot 22: SSH service and kernel setting checks from the remote session.](assets/screenshot-22.png)
+
+*Screenshot 22 — SSH service and kernel setting checks from the remote session.*
+
+![Screenshot 23: Successful SSH connection from Windows PowerShell.](assets/screenshot-23.png)
+
+*Screenshot 23 — Successful SSH connection from Windows PowerShell.*
+
+
 ## 4. Configure the kernel setting required by Wazuh
 
 Wazuh Indexer requires a higher `vm.max_map_count` value than the default on many Linux systems. I set the value to `262144` and made the setting persistent across reboots.
@@ -129,6 +181,22 @@ docker run hello-world
 
 The container ran successfully and printed `Hello from Docker!`. This confirmed that the Docker client could communicate with the Docker daemon, pull an image, create a container, and run it.
 
+
+### Evidence
+
+![Screenshot 16: The persistent vm.max_map_count configuration and its verified value.](assets/screenshot-16.png)
+
+*Screenshot 16 — The persistent vm.max_map_count configuration and its verified value.*
+
+![Screenshot 18: Docker and system configuration verification.](assets/screenshot-18.png)
+
+*Screenshot 18 — Docker and system configuration verification.*
+
+![Screenshot 20: VM resource and system verification.](assets/screenshot-20.png)
+
+*Screenshot 20 — VM resource and system verification.*
+
+
 ## 5. Verify the VM foundation
 
 Before deploying Wazuh, I checked the VM's resources and installed tools.
@@ -155,6 +223,22 @@ The VM was at the documented minimum resource level for a single-node Wazuh depl
 
 I decided to proceed without resizing the virtual disk at this stage, but disk usage needs to be monitored as Wazuh images, indexes, and event data accumulate. Free space on the external drive does not automatically increase the capacity of the VM's virtual disk.
 
+
+### Evidence
+
+![Screenshot 14: Ubuntu host and system verification.](assets/screenshot-14.png)
+
+*Screenshot 14 — Ubuntu host and system verification.*
+
+![Screenshot 15: Docker and Git version checks.](assets/screenshot-15.png)
+
+*Screenshot 15 — Docker and Git version checks.*
+
+![Screenshot 20: Resource and installed-tool verification.](assets/screenshot-20.png)
+
+*Screenshot 20 — Resource and installed-tool verification.*
+
+
 ## 6. Create a recovery snapshot
 
 Once the Ubuntu and Docker foundation had been verified, I shut down the VM and created a VirtualBox snapshot.
@@ -166,6 +250,22 @@ Phase 0 - Docker Ready
 ```
 
 The earlier snapshot was retained. This gives me a known-good restore point from before the Wazuh deployment.
+
+
+### Evidence
+
+![Screenshot 17: VirtualBox snapshot configuration.](assets/screenshot-17.png)
+
+*Screenshot 17 — VirtualBox snapshot configuration.*
+
+![Screenshot 19: Snapshot manager showing the saved VM state.](assets/screenshot-19.png)
+
+*Screenshot 19 — Snapshot manager showing the saved VM state.*
+
+![Screenshot 25: VirtualBox VM storage and snapshot context.](assets/screenshot-25.png)
+
+*Screenshot 25 — VirtualBox VM storage and snapshot context.*
+
 
 ## 7. Download the official Wazuh Docker deployment
 
@@ -210,6 +310,26 @@ The Compose file defines three main services:
 
 The Compose configuration also defines persistent Docker volumes and the ports used by the Wazuh services.
 
+
+### Evidence
+
+![Screenshot 29: Wazuh Docker repository and release checkout.](assets/screenshot-29.png)
+
+*Screenshot 29 — Wazuh Docker repository and release checkout.*
+
+![Screenshot 31: Repository and single-node deployment files.](assets/screenshot-31.png)
+
+*Screenshot 31 — Repository and single-node deployment files.*
+
+![Screenshot 34: Navigating to the single-node deployment directory.](assets/screenshot-34.png)
+
+*Screenshot 34 — Navigating to the single-node deployment directory.*
+
+![Screenshot 36: Checking the deployment directory and files.](assets/screenshot-36.png)
+
+*Screenshot 36 — Checking the deployment directory and files.*
+
+
 ## 8. Generate certificates and credentials
 
 The single-node deployment needs certificates and credentials before the containers can start.
@@ -235,6 +355,34 @@ config/credentials/
 
 The generated credentials are local deployment secrets. They should not be published in a public GitHub repository. The administrator password was retrieved locally from the generated environment file when I needed it to sign in to the Dashboard; the password itself is intentionally not included in this write-up.
 
+
+### Evidence
+
+![Screenshot 41: Wazuh certificate configuration and node definitions.](assets/screenshot-41.png)
+
+*Screenshot 41 — Wazuh certificate configuration and node definitions.*
+
+![Screenshot 42: Certificate-generation helper execution.](assets/screenshot-42.png)
+
+*Screenshot 42 — Certificate-generation helper execution.*
+
+![Screenshot 44: Certificate generation output.](assets/screenshot-44.png)
+
+*Screenshot 44 — Certificate generation output.*
+
+![Screenshot 46: Credentials helper execution.](assets/screenshot-46.png)
+
+*Screenshot 46 — Credentials helper execution.*
+
+![Screenshot 48: Generated certificate and credential-related files.](assets/screenshot-48.png)
+
+*Screenshot 48 — Generated certificate and credential-related files.*
+
+![Screenshot 49: Deployment configuration and generated files.](assets/screenshot-49.png)
+
+*Screenshot 49 — Deployment configuration and generated files.*
+
+
 ## 9. Start the Wazuh single-node stack
 
 From the `single-node` directory, I started the deployment:
@@ -259,6 +407,22 @@ All three services eventually reported a healthy status:
 
 This confirmed that the three core Wazuh services had started and passed their configured health checks.
 
+
+### Evidence
+
+![Screenshot 50: Starting the Wazuh Compose deployment.](assets/screenshot-50.png)
+
+*Screenshot 50 — Starting the Wazuh Compose deployment.*
+
+![Screenshot 58: Docker Compose service status and health checks.](assets/screenshot-58.png)
+
+*Screenshot 58 — Docker Compose service status and health checks.*
+
+![Screenshot 59: Follow-up container verification.](assets/screenshot-59.png)
+
+*Screenshot 59 — Follow-up container verification.*
+
+
 ## 10. Access the Wazuh Dashboard
 
 With the containers healthy, I opened the Dashboard from the Windows host using the VirtualBox port forward:
@@ -274,6 +438,30 @@ The browser displayed a certificate warning because the deployment uses its gene
 As an additional verification, I compared the certificate fingerprint shown by the browser with the fingerprint of the certificate stored on disk. The fingerprints matched.
 
 This confirmed that the certificate presented by the Dashboard matched the certificate generated for the deployment. It does not make the certificate publicly trusted; it verifies that the local service is presenting the expected certificate.
+
+
+### Evidence
+
+![Screenshot 51: Browser certificate warning for the locally generated certificate.](assets/screenshot-51.png)
+
+*Screenshot 51 — Browser certificate warning for the locally generated certificate.*
+
+![Screenshot 52: Certificate details shown by the browser.](assets/screenshot-52.png)
+
+*Screenshot 52 — Certificate details shown by the browser.*
+
+![Screenshot 53: Wazuh Dashboard login page.](assets/screenshot-53.png)
+
+*Screenshot 53 — Wazuh Dashboard login page.*
+
+![Screenshot 55: Certificate validity and fingerprint details.](assets/screenshot-55.png)
+
+*Screenshot 55 — Certificate validity and fingerprint details.*
+
+![Screenshot 60: Authenticated Wazuh Dashboard.](assets/screenshot-60.png)
+
+*Screenshot 60 — Authenticated Wazuh Dashboard.*
+
 
 ## 11. Reboot and persistence test
 
@@ -292,6 +480,22 @@ https://127.0.0.1:8443
 I was able to log in as `admin`, confirming that the Wazuh stack and its Dashboard access persisted after the VM reboot.
 
 ---
+
+
+### Evidence
+
+![Screenshot 58: Wazuh services after restart.](assets/screenshot-58.png)
+
+*Screenshot 58 — Wazuh services after restart.*
+
+![Screenshot 59: Terminal verification after reboot.](assets/screenshot-59.png)
+
+*Screenshot 59 — Terminal verification after reboot.*
+
+![Screenshot 60: Dashboard available after the reboot.](assets/screenshot-60.png)
+
+*Screenshot 60 — Dashboard available after the reboot.*
+
 
 ## Outcome
 
